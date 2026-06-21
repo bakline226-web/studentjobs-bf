@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentJobs — Profil Entreprise</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/profil.css" />
+  <link rel="stylesheet" href="css/entreprise.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="entreprise-theme">
+<div class="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="entreprise-dashboard.html" class="navbar-brand"><i class="fa-solid fa-briefcase"></i> StudentJobs</a>
+  <ul class="navbar-links">
+    <li><a href="entreprise-dashboard.html">Tableau de bord</a></li>
+    <li><a href="entreprise-offre.html">Mes offres</a></li>
+    <li><a href="entreprise-profil.html" class="active">Notre profil</a></li>
+    <li><a href="notifications.html" style="position:relative">Notifications <span class="notif-badge" id="notif-nav-badge" style="display:none">0</span></a></li>
+  </ul>
+  <div class="navbar-right">
+    <span class="badge badge-green"><i class="fa-solid fa-circle-check"></i> Profil vérifié</span>
+    <div class="dropdown">
+      <div class="avatar" style="background:var(--primary-dark);border-radius:8px;font-size:0.75rem" data-dropdown="ent-menu">??</div>
+      <div class="dropdown-menu" id="ent-menu">
+        <a href="#"><i class="fa-solid fa-gear"></i> Paramètres</a>
+        <a href="#" onclick="SJ.logout()"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="main-container">
+  <div class="page-header">
+    <h1>Profil de l'entreprise</h1>
+    <p>Complétez votre profil pour attirer les meilleurs candidats étudiants.</p>
+  </div>
+
+  <!-- Indicateur complétion -->
+  <div class="card completion-card" style="border-left-color: var(--primary-dark)">
+    <div class="completion-top">
+      <div>
+        <h2>Complétion du profil</h2>
+        <p>Un profil complet inspire confiance aux étudiants.</p>
+      </div>
+      <span class="completion-pct" style="color:var(--primary-dark)" id="completion-pct">60%</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar orange" id="completion-bar" style="width:60%"></div>
+    </div>
+  </div>
+
+  <p class="required-legend"><span class="required">*</span> Champs obligatoires</p>
+
+  <!-- ===== SECTION 1 — IDENTITÉ ===== -->
+  <div class="accordion-section">
+    <button class="accordion-toggle open" onclick="toggleAccordion(this)">
+      <span><i class="fa-solid fa-building"></i> 1. Identité de l'entreprise</span>
+      <i class="fa-solid fa-chevron-up toggle-icon"></i>
+    </button>
+    <div class="accordion-body open">
+      <div class="logo-upload-area">
+        <div class="logo-preview" id="logo-preview"><span>TC</span></div>
+        <div>
+          <label class="btn btn-secondary btn-sm" for="logo-input"><i class="fa-solid fa-image"></i> Changer le logo</label>
+          <input type="file" id="logo-input" accept="image/*" style="display:none" onchange="previewLogo(this)" />
+          <p style="margin-top:6px;font-size:0.8rem">JPG, PNG — max 2MB, carré recommandé</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="e-nom">Raison sociale <span class="required">*</span></label>
+          <input type="text" id="e-nom" class="form-control" value="TechCorp Solutions" />
+        </div>
+        <div class="form-group">
+          <label for="e-secteur">Secteur d'activité <span class="required">*</span></label>
+          <select id="e-secteur" class="form-control">
+            <option>Sélectionner…</option>
+            <option selected>Technologie / Numérique</option>
+            <option>Commerce / Distribution</option>
+            <option>Santé / Médical</option>
+            <option>Finance / Banque</option>
+            <option>Industrie / Manufacture</option>
+            <option>Éducation / Formation</option>
+            <option>Communication / Média</option>
+            <option>Transport / Logistique</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="e-taille">Taille de l'entreprise</label>
+          <select id="e-taille" class="form-control">
+            <option value="1-10">1–10 employés</option>
+            <option value="11-50" selected>11–50 employés</option>
+            <option value="51-200">51–200 employés</option>
+            <option value="200+">200+ employés</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="e-creation">Année de création</label>
+          <input type="number" id="e-creation" class="form-control" value="2018" min="1800" max="2024" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="e-site">Site web officiel</label>
+        <input type="url" id="e-site" class="form-control" placeholder="https://www.monentreprise.bf" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 2 — COORDONNÉES ===== -->
+  <div class="accordion-section">
+    <button class="accordion-toggle" onclick="toggleAccordion(this)">
+      <span><i class="fa-solid fa-location-dot"></i> 2. Coordonnées et localisation</span>
+      <i class="fa-solid fa-chevron-down toggle-icon"></i>
+    </button>
+    <div class="accordion-body">
+      <div class="form-row">
+        <div class="form-group" style="grid-column:1/-1">
+          <label for="e-adresse">Adresse <span class="required">*</span></label>
+          <input type="text" id="e-adresse" class="form-control" placeholder="Avenue Kwame Nkrumah, Secteur 4" />
+        </div>
+        <div class="form-group">
+          <label for="e-ville">Ville <span class="required">*</span></label>
+          <input type="text" id="e-ville" class="form-control" placeholder="Ouagadougou" />
+        </div>
+        <div class="form-group">
+          <label for="e-cp">Secteur / Code postal</label>
+          <input type="text" id="e-cp" class="form-control" placeholder="01 BP 1234" />
+        </div>
+        <div class="form-group">
+          <label for="e-pays">Pays</label>
+          <select id="e-pays" class="form-control">
+            <option selected>Burkina Faso</option>
+            <option>Belgique</option>
+            <option>Suisse</option>
+            <option>Canada</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="e-email-rh">Email RH <span class="required">*</span></label>
+          <input type="email" id="e-email-rh" class="form-control" placeholder="rh@monentreprise.bf" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="e-tel">Téléphone</label>
+        <input type="tel" id="e-tel" class="form-control" placeholder="+226 25 00 00 00" />
+      </div>
+      <!-- Carte simulée -->
+      <div class="map-placeholder">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span>Carte de localisation — Ouagadougou, Burkina Faso</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 3 — PRÉSENTATION ===== -->
+  <div class="accordion-section">
+    <button class="accordion-toggle" onclick="toggleAccordion(this)">
+      <span><i class="fa-solid fa-pen-nib"></i> 3. Présentation de l'entreprise</span>
+      <i class="fa-solid fa-chevron-down toggle-icon"></i>
+    </button>
+    <div class="accordion-body">
+      <div class="form-group">
+        <label for="e-desc">Description courte <span class="required">*</span></label>
+        <textarea id="e-desc" class="form-control" maxlength="500" rows="4"
+          oninput="updateCounter(this,'e-desc-count',500)"
+          placeholder="Décrivez votre entreprise, votre mission, ce qui vous distingue…">TechCorp BF Solutions est une entreprise spécialisée dans le développement de solutions numériques pour les PME burkinabè. Nous croyons au talent des jeunes et accueillons régulièrement des étudiants motivés.</textarea>
+        <span class="char-counter"><span id="e-desc-count">190</span>/500</span>
+      </div>
+      <div class="form-group">
+        <label for="e-valeurs">Valeurs et culture</label>
+        <textarea id="e-valeurs" class="form-control" rows="3" placeholder="Innovation, bienveillance, esprit d'équipe…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Avantages pour les étudiants</label>
+        <div class="avantages-grid" id="avantages-grid">
+          <label class="avantage-badge selected"><input type="checkbox" checked hidden /> <i class="fa-solid fa-clock"></i> Horaires flexibles</label>
+          <label class="avantage-badge"><input type="checkbox" hidden /> <i class="fa-solid fa-laptop-house"></i> Télétravail</label>
+          <label class="avantage-badge selected"><input type="checkbox" checked hidden /> <i class="fa-solid fa-graduation-cap"></i> Formation</label>
+          <label class="avantage-badge"><input type="checkbox" hidden /> <i class="fa-solid fa-bus"></i> Remboursement transport</label>
+          <label class="avantage-badge"><input type="checkbox" hidden /> <i class="fa-solid fa-utensils"></i> Tickets repas</label>
+          <label class="avantage-badge"><input type="checkbox" hidden /> <i class="fa-solid fa-dumbbell"></i> Salle de sport</label>
+          <label class="avantage-badge"><input type="checkbox" hidden /> <i class="fa-solid fa-handshake"></i> Mentorat</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 4 — DOCUMENTS LÉGAUX ===== -->
+  <div class="accordion-section">
+    <button class="accordion-toggle" onclick="toggleAccordion(this)">
+      <span><i class="fa-solid fa-file-shield"></i> 4. Documents légaux</span>
+      <i class="fa-solid fa-chevron-down toggle-icon"></i>
+    </button>
+    <div class="accordion-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="e-rccm">Numéro RCCM <span class="required">*</span></label>
+          <input type="text" id="e-rccm" class="form-control" placeholder="BF-RCCM-OUA-2024-B-00123" maxlength="25" />
+        </div>
+        <div class="form-group">
+          <label>Statut de vérification</label>
+          <div style="margin-top:8px">
+            <span class="badge badge-green" style="font-size:0.88rem;padding:8px 16px">
+              <i class="fa-solid fa-circle-check"></i> Profil vérifié ✓
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="e-justif">Justificatif d'entreprise (Kbis…)</label>
+        <label class="btn btn-secondary btn-sm" for="e-justif" style="cursor:pointer"><i class="fa-solid fa-upload"></i> Choisir un fichier</label>
+        <input type="file" id="e-justif" accept=".pdf" style="display:none" onchange="handleJustifUpload(this)" />
+        <p id="justif-filename" style="margin-top:6px;font-size:0.78rem;color:var(--text-muted)">PDF — max 10MB</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 5 — CONTACTS RH ===== -->
+  <div class="accordion-section">
+    <button class="accordion-toggle" onclick="toggleAccordion(this)">
+      <span><i class="fa-solid fa-user-tie"></i> 5. Contact RH</span>
+      <i class="fa-solid fa-chevron-down toggle-icon"></i>
+    </button>
+    <div class="accordion-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="e-rh-nom">Nom du responsable RH</label>
+          <input type="text" id="e-rh-nom" class="form-control" placeholder="Fatou Kaboré" />
+        </div>
+        <div class="form-group">
+          <label for="e-rh-poste">Poste / Titre</label>
+          <input type="text" id="e-rh-poste" class="form-control" placeholder="Responsable Recrutement" />
+        </div>
+        <div class="form-group">
+          <label for="e-rh-email">Email direct</label>
+          <input type="email" id="e-rh-email" class="form-control" placeholder="contact.rh@entreprise.bf" />
+        </div>
+        <div class="form-group">
+          <label for="e-rh-tel">Téléphone direct</label>
+          <input type="tel" id="e-rh-tel" class="form-control" placeholder="+226 70 00 00 00" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton sauvegarde -->
+  <div class="save-bar">
+    <button class="btn btn-lg btn-save-profil" style="background:var(--primary-dark);color:#fff;border-radius:8px;padding:14px 32px;font-weight:600;cursor:pointer;border:none;display:flex;align-items:center;gap:8px" onclick="saveProfile()">
+      <i class="fa-solid fa-floppy-disk"></i> Enregistrer les modifications
+    </button>
+  </div>
+</main>
+
+<footer class="footer">
+  <span class="footer-brand"><i class="fa-solid fa-briefcase"></i> StudentJobs</span>
+  <div class="footer-links"><a href="#">Mentions légales</a><a href="#">CGU</a><a href="#">Contact</a></div>
+  <span class="footer-copy">© 2024 StudentJobs. Tous droits réservés.</span>
+</footer>
+
+<script src="js/global.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/profil-entreprise.js"></script>
+</body>
+</html>

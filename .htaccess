@@ -1,0 +1,8 @@
+# ============================================================
+#  STUDENTJOBS — .htaccess racine (compatible WAMP)
+# ============================================================
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>

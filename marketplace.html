@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentJobs — Marketplace</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/marketplace.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="etudiant-dashboard.html" class="navbar-brand"><i class="fa-solid fa-briefcase"></i> StudentJobs</a>
+  <ul class="navbar-links">
+    <li><a href="etudiant-dashboard.html">Accueil</a></li>
+    <li><a href="marketplace.html" class="active">Offres</a></li>
+    <li><a href="etudiant-profil.html">Mon profil</a></li>
+    <li><a href="notifications.html" style="position:relative">Notifications <span class="notif-badge" id="notif-nav-badge" style="display:none">0</span></a></li>
+  </ul>
+  <div class="navbar-right">
+    <div class="dropdown">
+      <div class="avatar" data-dropdown="user-menu-mk">LM</div>
+      <div class="dropdown-menu" id="user-menu-mk">
+        <a href="etudiant-profil.html"><i class="fa-solid fa-user"></i> Mon profil</a>
+        <a href="#" onclick="SJ.logout()"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <h1>Trouve ton job étudiant idéal</h1>
+  <p>Plus de 1 200 offres disponibles — stage, job, alternance, freelance</p>
+  <div class="search-bar-wrap">
+    <div class="search-bar">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="search-input" placeholder="Poste, mot-clé, entreprise…" oninput="filterOffers()" />
+      <button class="btn btn-primary" onclick="filterOffers()">Rechercher</button>
+    </div>
+  </div>
+  <div class="quick-filters" id="quick-filters">
+    <button class="qf-btn active" onclick="setQuickFilter(this,'all')">Tous</button>
+    <button class="qf-btn" onclick="setQuickFilter(this,'stage')">Stage</button>
+    <button class="qf-btn" onclick="setQuickFilter(this,'job')">Job étudiant</button>
+    <button class="qf-btn" onclick="setQuickFilter(this,'alternance')">Alternance</button>
+    <button class="qf-btn" onclick="setQuickFilter(this,'freelance')">Freelance</button>
+    <button class="qf-btn" onclick="setQuickFilter(this,'teletravail')">Télétravail</button>
+  </div>
+</section>
+
+<div class="marketplace-layout">
+
+  <!-- SIDEBAR FILTRES -->
+  <aside class="filters-sidebar" id="filters-sidebar">
+    <div class="sidebar-header">
+      <h3>Filtres</h3>
+      <button class="link-btn" onclick="resetFilters()">Réinitialiser</button>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label">Type de contrat</label>
+      <label class="checkbox-label"><input type="checkbox" class="filter-check" data-filter="contrat" value="job" onchange="filterOffers()" /> Job étudiant</label>
+      <label class="checkbox-label"><input type="checkbox" class="filter-check" data-filter="contrat" value="stage" onchange="filterOffers()" /> Stage</label>
+      <label class="checkbox-label"><input type="checkbox" class="filter-check" data-filter="contrat" value="alternance" onchange="filterOffers()" /> Alternance</label>
+      <label class="checkbox-label"><input type="checkbox" class="filter-check" data-filter="contrat" value="freelance" onchange="filterOffers()" /> Freelance</label>
+    </div>
+    <div class="filter-group">
+      <h4>Secteur</h4>
+      <label class="checkbox-label"><input type="checkbox" class="filter-check" data-filter="secteur" value="tech" onchange="filterOffers()" /> Technologie</label>
+      <label class="checkbox-label"><input type="checkbox" class="filter-check" data-filter="secteur" value="commerce" onchange="filterOffers()" /> Commerce</label>
+      <label class="checkbox-label"><input type="checkbox" class="filter-check" data-filter="secteur" value="communication" onchange="filterOffers()" /> Communication</label>
+      <label class="checkbox-label"><input type="checkbox" class="filter-check" data-filter="secteur" value="finance" onchange="filterOffers()" /> Finance</label>
+      <label class="checkbox-label"><input type="checkbox" class="filter-check" data-filter="secteur" value="education" onchange="filterOffers()" /> Éducation</label>
+      <label class="checkbox-label"><input type="checkbox" class="filter-check" data-filter="secteur" value="industrie" onchange="filterOffers()" /> Industrie / Énergie</label>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label">Secteur d'activité</label>
+      <label class="checkbox-label"><input type="checkbox" onchange="filterOffers()" /> Technologie</label>
+      <label class="checkbox-label"><input type="checkbox" onchange="filterOffers()" /> Commerce</label>
+      <label class="checkbox-label"><input type="checkbox" onchange="filterOffers()" /> Santé</label>
+      <label class="checkbox-label"><input type="checkbox" onchange="filterOffers()" /> Finance</label>
+      <label class="checkbox-label"><input type="checkbox" onchange="filterOffers()" /> Éducation</label>
+      <label class="checkbox-label"><input type="checkbox" onchange="filterOffers()" /> Communication</label>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label">Localisation</label>
+      <input type="text" class="form-control" placeholder="Ville ou 'toutes'" id="filter-ville" oninput="filterOffers()" />
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label">Rémunération (€/h)</label>
+      <div class="range-wrap">
+        <input type="range" id="remun-min" min="0" max="50" value="0" oninput="updateRange()" />
+        <div class="range-labels">
+          <span id="range-min-val">0 €</span>
+          <span id="range-max-val">50 €+</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-full" onclick="filterOffers()">Appliquer les filtres</button>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <div class="offers-content">
+
+    <!-- Barre de tri -->
+    <div class="results-bar">
+      <span id="results-count">Affichage de 1-6 sur 42 offres</span>
+      <div class="sort-wrap">
+        <label for="sort-select" style="font-size:0.85rem;color:var(--text-muted)">Trier :</label>
+        <select id="sort-select" class="form-control" style="width:auto;padding:6px 12px;font-size:0.85rem" onchange="filterOffers()">
+          <option>Plus récent</option>
+          <option>Mieux payé</option>
+          <option>Pertinence</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Grille des offres (skeleton + vraies cartes) -->
+    <div class="offers-grid" id="offers-grid">
+      <!-- rempli par JS -->
+    </div>
+
+    <!-- État vide -->
+    <div class="empty-state" id="empty-state" style="display:none">
+      <i class="fa-solid fa-face-sad-tear"></i>
+      <h3>Aucune offre trouvée</h3>
+      <p>Essayez de modifier vos filtres ou votre recherche.</p>
+      <button class="btn btn-secondary" onclick="resetFilters()">Réinitialiser les filtres</button>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination">
+      <button class="page-btn" disabled><i class="fa-solid fa-chevron-left"></i> Précédent</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn" onclick="showToast('Page 2', 'info',1500)">2</button>
+      <button class="page-btn" onclick="showToast('Page 3', 'info',1500)">3</button>
+      <span>…</span>
+      <button class="page-btn" onclick="showToast('Page 7', 'info',1500)">7</button>
+      <button class="page-btn" onclick="showToast('Page suivante', 'info',1500)">Suivant <i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PANNEAU DÉTAIL OFFRE ===== -->
+<div class="offer-panel-overlay" id="panel-overlay" onclick="closePanel()"></div>
+<aside class="offer-panel" id="offer-panel">
+  <button class="panel-close" onclick="closePanel()"><i class="fa-solid fa-xmark"></i></button>
+  <div id="panel-content"><!-- rempli dynamiquement --></div>
+</aside>
+
+<!-- ===== MODALE POSTULER ===== -->
+<div class="modal-overlay" id="apply-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('apply-modal').classList.remove('open')">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <h2 style="margin-bottom:0.4rem">Postuler à l'offre</h2>
+    <p style="margin-bottom:1.2rem;font-size:0.9rem;color:var(--text-muted)" id="apply-modal-title"></p>
+    <div id="apply-form-fields"><!-- rempli dynamiquement selon l'offre --></div>
+    <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:1rem">
+      <button class="btn btn-secondary" onclick="document.getElementById('apply-modal').classList.remove('open')">Annuler</button>
+      <button class="btn btn-primary" onclick="submitApplication()"><i class="fa-solid fa-paper-plane"></i> Envoyer ma candidature</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <span class="footer-brand"><i class="fa-solid fa-briefcase"></i> StudentJobs</span>
+  <div class="footer-links"><a href="#">Mentions légales</a><a href="#">CGU</a><a href="#">Contact</a></div>
+  <span class="footer-copy">© 2024 StudentJobs. Tous droits réservés.</span>
+</footer>
+
+<script src="js/global.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/marketplace.js"></script>
+</body>
+</html>

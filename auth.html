@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentJobs — Connexion / Inscription</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="auth-body">
+<div class="toast-container"></div>
+
+<div class="auth-wrapper">
+  <!-- Branding -->
+  <div class="auth-side">
+    <div class="auth-logo"><i class="fa-solid fa-briefcase"></i><span>StudentJobs</span></div>
+    <h1>Trouve ton job étudiant idéal</h1>
+    <p>Connecte-toi avec des centaines d'entreprises prêtes à t'accueillir, à ton rythme.</p>
+    <ul class="auth-features">
+      <li><i class="fa-solid fa-check-circle"></i> Des offres adaptées aux étudiants burkinabè</li>
+      <li><i class="fa-solid fa-check-circle"></i> Candidature en un clic</li>
+      <li><i class="fa-solid fa-check-circle"></i> Suivi de tes candidatures en temps réel</li>
+    </ul>
+  </div>
+
+  <!-- Formulaire -->
+  <div class="auth-main">
+    <div class="auth-card card">
+
+      <!-- Choix du type de compte (affiché en premier) -->
+      <div id="type-selector" style="text-align:center;padding:1rem 0 0.5rem">
+        <p style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--text-main)">Je suis…</p>
+        <div class="account-type-grid" style="margin-bottom:1.2rem">
+          <div class="account-type-card" id="card-etudiant" data-type="etudiant" onclick="chooseType('etudiant')">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <strong>Étudiant(e)</strong>
+            <small>Je cherche un job ou un stage</small>
+          </div>
+          <div class="account-type-card" id="card-entreprise" data-type="entreprise" onclick="chooseType('entreprise')">
+            <i class="fa-solid fa-building"></i>
+            <strong>Entreprise</strong>
+            <small>Je recrute des étudiants</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Onglets (masqués jusqu'à ce qu'un type soit choisi) -->
+      <div id="auth-tabs-wrap" style="display:none">
+        <div class="auth-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="login" role="tab">Connexion</button>
+          <button class="tab-btn" data-tab="register" role="tab">Inscription</button>
+        </div>
+
+        <!-- Indicateur du type choisi -->
+        <div id="type-badge" style="text-align:center;margin:0.6rem 0;font-size:0.85rem;color:var(--text-muted)">
+          Espace <strong id="type-label"></strong> —
+          <a href="#" onclick="resetType()" style="color:var(--primary)">Changer</a>
+        </div>
+
+        <!-- ===== CONNEXION ===== -->
+        <div class="tab-content active" id="tab-login">
+          <form id="form-login" novalidate>
+            <div class="form-group">
+              <label for="login-email">Email <span class="required">*</span></label>
+              <input type="email" id="login-email" class="form-control" placeholder="votre@email.com" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="login-pwd">Mot de passe <span class="required">*</span></label>
+              <div class="input-icon-wrap">
+                <input type="password" id="login-pwd" class="form-control" placeholder="••••••••" autocomplete="current-password" />
+                <button type="button" class="eye-toggle" onclick="togglePwd('login-pwd',this)"><i class="fa-solid fa-eye"></i></button>
+              </div>
+            </div>
+            <div class="form-footer-link"><a href="#">Mot de passe oublié ?</a></div>
+            <button type="submit" class="btn btn-primary btn-full">Se connecter</button>
+            <p class="auth-switch">Pas encore de compte ? <a href="#" onclick="switchTab('register')">S'inscrire</a></p>
+          </form>
+        </div>
+
+        <!-- ===== INSCRIPTION ÉTUDIANT ===== -->
+        <div class="tab-content" id="tab-register">
+          <!-- Formulaire Étudiant -->
+          <form id="form-register-etudiant" novalidate style="display:none">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="e-prenom">Prénom <span class="required">*</span></label>
+                <input type="text" id="e-prenom" class="form-control" placeholder="Kofi" />
+              </div>
+              <div class="form-group">
+                <label for="e-nom">Nom <span class="required">*</span></label>
+                <input type="text" id="e-nom" class="form-control" placeholder="Sawadogo" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="e-email">Email <span class="required">*</span></label>
+              <input type="email" id="e-email" class="form-control" placeholder="votre@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="e-pwd">Mot de passe <span class="required">*</span></label>
+              <div class="input-icon-wrap">
+                <input type="password" id="e-pwd" class="form-control" placeholder="••••••••" oninput="updatePwdStrength(this.value,'e')" />
+                <button type="button" class="eye-toggle" onclick="togglePwd('e-pwd',this)"><i class="fa-solid fa-eye"></i></button>
+              </div>
+              <div class="pwd-strength-wrap"><div class="pwd-strength-bar" id="e-pwd-bar"></div></div>
+              <span class="pwd-strength-label" id="e-pwd-label"></span>
+            </div>
+            <div class="form-group">
+              <label for="e-pwd2">Confirmer le mot de passe <span class="required">*</span></label>
+              <div class="input-icon-wrap">
+                <input type="password" id="e-pwd2" class="form-control" placeholder="••••••••" />
+                <button type="button" class="eye-toggle" onclick="togglePwd('e-pwd2',this)"><i class="fa-solid fa-eye"></i></button>
+              </div>
+            </div>
+            <div class="form-group checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="e-cgu" />
+                <span>J'accepte les <a href="#">CGU</a></span>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Créer mon compte étudiant</button>
+            <p class="auth-switch">Déjà inscrit ? <a href="#" onclick="switchTab('login')">Se connecter</a></p>
+          </form>
+
+          <!-- Formulaire Entreprise -->
+          <form id="form-register-entreprise" novalidate style="display:none">
+            <div class="form-group">
+              <label for="ent-nom">Nom de l'entreprise <span class="required">*</span></label>
+              <input type="text" id="ent-nom" class="form-control" placeholder="Ex : TechCorp BF Solutions" />
+            </div>
+            <div class="form-group">
+              <label for="ent-secteur">Secteur d'activité <span class="required">*</span></label>
+              <select id="ent-secteur" class="form-control">
+                <option value="">— Choisir —</option>
+                <option>Technologie / Numérique</option>
+                <option>Commerce / Distribution</option>
+                <option>Finance / Banque</option>
+                <option>Éducation / Formation</option>
+                <option>Santé</option>
+                <option>Agriculture / Agroalimentaire</option>
+                <option>Médias / Communication</option>
+                <option>Énergie / Infrastructure</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ent-email">Email professionnel <span class="required">*</span></label>
+              <input type="email" id="ent-email" class="form-control" placeholder="rh@votreentreprise.bf" />
+            </div>
+            <div class="form-group">
+              <label for="ent-contact">Nom du responsable RH <span class="required">*</span></label>
+              <input type="text" id="ent-contact" class="form-control" placeholder="Prénom Nom" />
+            </div>
+            <div class="form-group">
+              <label for="ent-pwd">Mot de passe <span class="required">*</span></label>
+              <div class="input-icon-wrap">
+                <input type="password" id="ent-pwd" class="form-control" placeholder="••••••••" oninput="updatePwdStrength(this.value,'ent')" />
+                <button type="button" class="eye-toggle" onclick="togglePwd('ent-pwd',this)"><i class="fa-solid fa-eye"></i></button>
+              </div>
+              <div class="pwd-strength-wrap"><div class="pwd-strength-bar" id="ent-pwd-bar"></div></div>
+              <span class="pwd-strength-label" id="ent-pwd-label"></span>
+            </div>
+            <div class="form-group">
+              <label for="ent-pwd2">Confirmer le mot de passe <span class="required">*</span></label>
+              <div class="input-icon-wrap">
+                <input type="password" id="ent-pwd2" class="form-control" placeholder="••••••••" />
+                <button type="button" class="eye-toggle" onclick="togglePwd('ent-pwd2',this)"><i class="fa-solid fa-eye"></i></button>
+              </div>
+            </div>
+            <div class="form-group checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="ent-cgu" />
+                <span>J'accepte les <a href="#">CGU</a></span>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Créer mon compte entreprise</button>
+            <p class="auth-switch">Déjà inscrit ? <a href="#" onclick="switchTab('login')">Se connecter</a></p>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/global.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

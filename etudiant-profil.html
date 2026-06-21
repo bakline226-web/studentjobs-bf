@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentJobs — Mon Profil Étudiant</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/profil.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="etudiant-dashboard.html" class="navbar-brand"><i class="fa-solid fa-briefcase"></i> StudentJobs</a>
+  <ul class="navbar-links">
+    <li><a href="etudiant-dashboard.html">Accueil</a></li>
+    <li><a href="marketplace.html">Offres</a></li>
+    <li><a href="etudiant-profil.html" class="active">Mon profil</a></li>
+    <li><a href="notifications.html" style="position:relative">Notifications <span class="notif-badge" id="notif-nav-badge" style="display:none">0</span></a></li>
+  </ul>
+  <div class="navbar-right">
+    <div class="dropdown">
+      <div class="avatar" data-dropdown="user-menu">LM</div>
+      <div class="dropdown-menu" id="user-menu">
+        <a href="etudiant-profil.html"><i class="fa-solid fa-user"></i> Mon profil</a>
+        <a href="#"><i class="fa-solid fa-gear"></i> Paramètres</a>
+        <a href="#" onclick="SJ.logout()"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="main-container">
+  <!-- Indicateur de complétion -->
+  <div class="card completion-card">
+    <div class="completion-top">
+      <div>
+        <h2>Complétion du profil</h2>
+        <p id="completion-msg">💡 Complétez votre profil pour augmenter vos chances de 3x !</p>
+      </div>
+      <span class="completion-pct" id="completion-pct">40%</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar orange" id="completion-bar" style="width:40%"></div>
+    </div>
+  </div>
+
+  <p class="required-legend"><span class="required">*</span> Champs obligatoires</p>
+
+  <!-- ===== SECTION 1 — INFOS PERSO ===== -->
+  <div class="accordion-section">
+    <button class="accordion-toggle open" onclick="toggleAccordion(this)">
+      <span><i class="fa-solid fa-user"></i> 1. Informations personnelles</span>
+      <i class="fa-solid fa-chevron-up toggle-icon"></i>
+    </button>
+    <div class="accordion-body open">
+      <div class="photo-upload-area">
+        <div class="photo-preview" id="photo-preview"><i class="fa-solid fa-user"></i></div>
+        <div>
+          <label class="btn btn-secondary btn-sm" for="photo-input"><i class="fa-solid fa-camera"></i> Changer la photo</label>
+          <input type="file" id="photo-input" accept="image/*" style="display:none" onchange="previewPhoto(this)" />
+          <p style="margin-top:6px;font-size:0.8rem">JPG, PNG — max 2MB</p>
+        </div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group">
+          <label for="p-prenom">Prénom <span class="required">*</span></label>
+          <input type="text" id="p-prenom" class="form-control" value="Lucas" />
+        </div>
+        <div class="form-group">
+          <label for="p-nom">Nom <span class="required">*</span></label>
+          <input type="text" id="p-nom" class="form-control" value="Martin" />
+        </div>
+        <div class="form-group">
+          <label for="p-dob">Date de naissance</label>
+          <input type="date" id="p-dob" class="form-control" value="2002-04-15" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="p-tel">Téléphone</label>
+          <input type="tel" id="p-tel" class="form-control" placeholder="+226 70 00 00 00" />
+        </div>
+        <div class="form-group">
+          <label for="p-ville">Ville</label>
+          <input type="text" id="p-ville" class="form-control" placeholder="Ouagadougou" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="p-bio">Bio courte <span class="required">*</span></label>
+        <textarea id="p-bio" class="form-control" maxlength="200" placeholder="Décrivez-vous en quelques mots…" oninput="updateCounter(this,'bio-count',200)">Étudiant en L3 Informatique à l'Université Joseph Ki-Zerbo, passionné par le développement web.</textarea>
+        <span class="char-counter"><span id="bio-count">89</span>/200</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 2 — ACADÉMIQUE ===== -->
+  <div class="accordion-section">
+    <button class="accordion-toggle" onclick="toggleAccordion(this)">
+      <span><i class="fa-solid fa-graduation-cap"></i> 2. Informations académiques</span>
+      <i class="fa-solid fa-chevron-down toggle-icon"></i>
+    </button>
+    <div class="accordion-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="p-ecole">École / Université <span class="required">*</span></label>
+          <input type="text" id="p-ecole" class="form-control" placeholder="Université Joseph Ki-Zerbo" />
+        </div>
+        <div class="form-group">
+          <label for="p-niveau">Niveau d'études <span class="required">*</span></label>
+          <select id="p-niveau" class="form-control">
+            <option value="">Sélectionner…</option>
+            <option value="bts">BTS</option>
+            <option value="but">BUT</option>
+            <option value="l1">Licence 1</option>
+            <option value="l2">Licence 2</option>
+            <option value="l3" selected>Licence 3</option>
+            <option value="m1">Master 1</option>
+            <option value="m2">Master 2</option>
+            <option value="doc">Doctorat</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="p-domaine">Domaine d'études</label>
+          <input type="text" id="p-domaine" class="form-control" placeholder="Informatique" />
+        </div>
+        <div class="form-group">
+          <label for="p-fin">Fin d'études prévue</label>
+          <input type="number" id="p-fin" class="form-control" placeholder="2025" min="2024" max="2035" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="p-carte">N° Carte étudiant</label>
+          <input type="text" id="p-carte" class="form-control" placeholder="21300001" />
+        </div>
+        <div class="form-group">
+          <label for="p-carte-upload">Upload carte étudiant</label>
+          <label class="btn btn-secondary btn-sm" for="p-carte-upload" style="cursor:pointer"><i class="fa-solid fa-upload"></i> Choisir un fichier</label>
+          <input type="file" id="p-carte-upload" accept=".jpg,.jpeg,.png,.pdf" style="display:none" onchange="handleCarteUpload(this)" />
+          <p id="carte-filename" style="margin-top:6px;font-size:0.8rem;color:var(--text-muted)">JPG, PNG, PDF — max 5MB</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 3 — CV ===== -->
+  <div class="accordion-section">
+    <button class="accordion-toggle" onclick="toggleAccordion(this)">
+      <span><i class="fa-solid fa-file-pdf"></i> 3. CV et documents</span>
+      <i class="fa-solid fa-chevron-down toggle-icon"></i>
+    </button>
+    <div class="accordion-body">
+      <div class="upload-drop-zone" onclick="document.getElementById('cv-upload').click()">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <p>Glisser-déposer votre CV ici ou <strong>cliquer pour parcourir</strong></p>
+        <small>PDF uniquement — max 5MB</small>
+        <input type="file" id="cv-upload" accept=".pdf" style="display:none" onchange="handleCvUpload(this)" />
+      </div>
+      <div id="cv-list" class="doc-list">
+        <div class="doc-item">
+          <i class="fa-solid fa-file-pdf" style="color:var(--error)"></i>
+          <div>
+            <strong>CV_Lucas_Martin_2024.pdf</strong>
+            <span>Chargé le 12/01/2024 — 1.2MB</span>
+          </div>
+          <button class="btn btn-sm" style="background:none;color:var(--error);border:none;cursor:pointer" onclick="this.closest('.doc-item').remove()">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:1rem">
+        <label for="p-lm">Lettre de motivation générique (optionnel)</label>
+        <textarea id="p-lm" class="form-control" placeholder="Votre lettre de motivation type…" rows="5"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 4 — COMPÉTENCES ===== -->
+  <div class="accordion-section">
+    <button class="accordion-toggle" onclick="toggleAccordion(this)">
+      <span><i class="fa-solid fa-star"></i> 4. Compétences et disponibilité</span>
+      <i class="fa-solid fa-chevron-down toggle-icon"></i>
+    </button>
+    <div class="accordion-body">
+      <div class="form-group">
+        <label>Compétences</label>
+        <div class="tags-input-wrap">
+          <div class="tags-container" id="skills-tags">
+            <span class="tag">HTML/CSS <button onclick="removeTag(this)">×</button></span>
+            <span class="tag">JavaScript <button onclick="removeTag(this)">×</button></span>
+            <span class="tag">React <button onclick="removeTag(this)">×</button></span>
+          </div>
+          <div class="tags-add-row">
+            <input type="text" id="skill-input" class="form-control" placeholder="Ajouter une compétence…" onkeydown="if(event.key==='Enter'){event.preventDefault();addSkill();}" />
+            <button class="btn btn-secondary btn-sm" onclick="addSkill()"><i class="fa-solid fa-plus"></i> Ajouter</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Langues parlées</label>
+        <div id="languages-list">
+          <div class="lang-row">
+            <input type="text" class="form-control" placeholder="Langue (ex: Anglais)" style="flex:1" />
+            <select class="form-control" style="flex:1">
+              <option>Débutant</option><option>Intermédiaire</option><option selected>Courant</option><option>Natif</option>
+            </select>
+            <button class="btn btn-sm" style="background:none;color:var(--error);border:none;cursor:pointer" onclick="this.closest('.lang-row').remove()"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="addLanguage()"><i class="fa-solid fa-plus"></i> Ajouter une langue</button>
+      </div>
+      <div class="form-group">
+        <label>Disponibilité</label>
+        <div class="checkbox-grid">
+          <label class="checkbox-label"><input type="checkbox" checked /> Temps plein</label>
+          <label class="checkbox-label"><input type="checkbox" checked /> Mi-temps</label>
+          <label class="checkbox-label"><input type="checkbox" /> Week-end</label>
+          <label class="checkbox-label"><input type="checkbox" checked /> Soirs</label>
+          <label class="checkbox-label"><input type="checkbox" /> Vacances scolaires</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="p-dispo-date">Date de début disponible</label>
+        <input type="date" id="p-dispo-date" class="form-control" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 5 — RÉSEAUX ===== -->
+  <div class="accordion-section">
+    <button class="accordion-toggle" onclick="toggleAccordion(this)">
+      <span><i class="fa-solid fa-link"></i> 5. Réseaux et liens</span>
+      <i class="fa-solid fa-chevron-down toggle-icon"></i>
+    </button>
+    <div class="accordion-body">
+      <div class="form-group">
+        <label for="p-linkedin"><i class="fa-brands fa-linkedin" style="color:#0A66C2"></i> LinkedIn (optionnel)</label>
+        <input type="url" id="p-linkedin" class="form-control" placeholder="https://linkedin.com/in/votre-profil" />
+      </div>
+      <div class="form-group">
+        <label for="p-github"><i class="fa-brands fa-github"></i> GitHub (optionnel)</label>
+        <input type="url" id="p-github" class="form-control" placeholder="https://github.com/votre-pseudo" />
+      </div>
+      <div class="form-group">
+        <label for="p-portfolio"><i class="fa-solid fa-globe"></i> Portfolio / Site web</label>
+        <input type="url" id="p-portfolio" class="form-control" placeholder="https://mon-portfolio.bf" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton sauvegarde -->
+  <div class="save-bar">
+    <button class="btn btn-primary btn-lg btn-save-profil" onclick="saveProfile()">
+      <i class="fa-solid fa-floppy-disk"></i> Enregistrer les modifications
+    </button>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <span class="footer-brand"><i class="fa-solid fa-briefcase"></i> StudentJobs</span>
+  <div class="footer-links"><a href="#">Mentions légales</a><a href="#">CGU</a><a href="#">Contact</a></div>
+  <span class="footer-copy">© 2024 StudentJobs. Tous droits réservés.</span>
+</footer>
+
+<script src="js/global.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/profil-etudiant.js"></script>
+</body>
+</html>

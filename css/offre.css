@@ -1,0 +1,212 @@
+/* ========================================
+   STUDENTJOBS — CSS OFFRE ENTREPRISE
+   ======================================== */
+
+.offre-container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+.offre-container h1 { margin-bottom: 1.5rem; }
+
+/* ---- Wizard steps ---- */
+.wizard-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.wizard-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.wizard-step.active { color: var(--primary); }
+.wizard-step.done { color: var(--secondary); }
+.ws-circle {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+.wizard-step.active .ws-circle {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.18);
+}
+.wizard-step.done .ws-circle {
+  background: var(--secondary);
+  color: #fff;
+}
+.wizard-line { flex: 1; height: 2px; background: var(--border); max-width: 80px; transition: background 0.3s; }
+.wizard-line.done { background: var(--secondary); }
+
+/* ---- Panels ---- */
+.wizard-panel { display: none; }
+.wizard-panel.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.step-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+/* ---- Contract type cards ---- */
+.contract-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 6px;
+}
+.contract-card {
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.contract-card i { font-size: 1.6rem; color: var(--text-muted); }
+.contract-card strong { font-size: 0.85rem; color: var(--text-main); }
+.contract-card:hover { border-color: var(--primary); background: #EFF6FF; }
+.contract-card.selected { border-color: var(--primary); background: #DBEAFE; }
+.contract-card.selected i { color: var(--primary); }
+
+/* ---- Rémunération ---- */
+.remun-wrap { display: flex; gap: 8px; align-items: center; }
+.remun-wrap .form-control:first-child { max-width: 120px; }
+
+/* ---- Missions ---- */
+.mission-row { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.btn-icon-del {
+  background: none;
+  border: none;
+  color: var(--error);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+.btn-icon-del:hover { background: #FEE2E2; }
+
+/* ---- Tags ---- */
+.tags-input-wrap { display: flex; flex-direction: column; gap: 8px; }
+.tags-container { display: flex; flex-wrap: wrap; gap: 8px; min-height: 32px; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #DBEAFE;
+  color: var(--primary);
+  border-radius: 99px;
+  padding: 4px 12px;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+.tag button { background: none; border: none; color: var(--primary); cursor: pointer; font-size: 1rem; padding: 0; }
+.tags-add-row { display: flex; gap: 8px; align-items: center; }
+.tags-add-row .form-control { max-width: 260px; }
+
+/* ---- Checkbox grid ---- */
+.checkbox-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+.checkbox-label { display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: 0.9rem; cursor: pointer; }
+.checkbox-label input { accent-color: var(--primary); width: 15px; height: 15px; }
+
+/* ---- Navigation wizard ---- */
+.wizard-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1.5px solid var(--border);
+}
+
+/* ---- Aperçu offre ---- */
+.preview-card { border: 2px solid var(--border); margin-bottom: 0; }
+.preview-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
+.preview-logo {
+  width: 48px; height: 48px;
+  border-radius: 10px;
+  background: var(--primary-dark);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.preview-header h3 { font-size: 1rem; margin-bottom: 2px; }
+.preview-header .badge { margin-left: auto; }
+.preview-meta { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: 0.87rem; color: var(--text-muted); }
+.preview-meta span { display: flex; align-items: center; gap: 5px; }
+
+/* ---- Toggle switch ---- */
+.toggle-switch { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.toggle-switch input { display: none; }
+.toggle-slider {
+  width: 46px; height: 24px;
+  background: var(--border);
+  border-radius: 99px;
+  position: relative;
+  transition: background 0.25s;
+  flex-shrink: 0;
+}
+.toggle-slider::after {
+  content: '';
+  position: absolute;
+  left: 3px; top: 3px;
+  width: 18px; height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.25s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.toggle-switch input:checked + .toggle-slider { background: var(--secondary); }
+.toggle-switch input:checked + .toggle-slider::after { transform: translateX(22px); }
+#publish-label { font-weight: 600; font-size: 0.9rem; color: var(--text-main); }
+
+/* ---- Form row ---- */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.required { color: var(--error); }
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .contract-cards { grid-template-columns: repeat(2,1fr); }
+  .form-row { grid-template-columns: 1fr; }
+  .checkbox-grid { grid-template-columns: repeat(2,1fr); }
+  .wizard-step span { display: none; }
+  .offre-container { padding: 1rem 1rem 4rem; }
+}
+@media (max-width: 480px) {
+  .contract-cards { grid-template-columns: 1fr 1fr; }
+  .remun-wrap { flex-wrap: wrap; }
+}

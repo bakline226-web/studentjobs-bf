@@ -1,0 +1,34 @@
+# ── Fichiers de diagnostic (ne pas versionner)
+api/test.php
+api/test_flow.php
+
+# ── Fichiers sensibles (ne jamais versionner)
+api/config.local.php
+.env
+.env.local
+
+# ── Uploads utilisateurs
+uploads/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.gif
+!css/**/*.png
+!css/**/*.jpg
+
+# ── Éditeurs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# ── OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs
+*.log
+error_log

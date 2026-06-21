@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentJobs — Publier une offre</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/entreprise.css" />
+  <link rel="stylesheet" href="css/offre.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="entreprise-theme">
+<div class="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="entreprise-dashboard.html" class="navbar-brand"><i class="fa-solid fa-briefcase"></i> StudentJobs</a>
+  <ul class="navbar-links">
+    <li><a href="entreprise-dashboard.html">Tableau de bord</a></li>
+    <li><a href="entreprise-offre.html" class="active">Mes offres</a></li>
+    <li><a href="entreprise-profil.html">Notre profil</a></li>
+    <li><a href="notifications.html" style="position:relative">Notifications <span class="notif-badge" id="notif-nav-badge" style="display:none">0</span></a></li>
+  </ul>
+  <div class="navbar-right">
+    <div class="dropdown">
+      <div class="avatar" style="background:var(--primary-dark);border-radius:8px;font-size:0.75rem" data-dropdown="ent-menu2" id="offre-nav-avatar">??</div>
+      <div class="dropdown-menu" id="ent-menu2">
+        <a href="entreprise-profil.html"><i class="fa-solid fa-building"></i> Notre profil</a>
+        <a href="#" onclick="SJ.logout()"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="offre-container">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="entreprise-dashboard.html">Tableau de bord</a>
+    <span class="sep">›</span>
+    <a href="entreprise-offre.html">Mes offres</a>
+    <span class="sep">›</span>
+    <span class="current">Nouvelle offre</span>
+  </div>
+
+  <h1>Publier une nouvelle offre</h1>
+
+  <!-- Indicateur de progression (wizard) -->
+  <div class="wizard-steps">
+    <div class="wizard-step active" id="ws-1">
+      <div class="ws-circle">1</div>
+      <span>Informations de base</span>
+    </div>
+    <div class="wizard-line"></div>
+    <div class="wizard-step" id="ws-2">
+      <div class="ws-circle">2</div>
+      <span>Détails du poste</span>
+    </div>
+    <div class="wizard-line"></div>
+    <div class="wizard-step" id="ws-3">
+      <div class="ws-circle">3</div>
+      <span>Récapitulatif</span>
+    </div>
+  </div>
+
+  <!-- ===== ÉTAPE 1 ===== -->
+  <div class="wizard-panel active" id="step-1">
+    <div class="card">
+      <h2 class="step-title"><i class="fa-solid fa-circle-1"></i> Informations de base</h2>
+
+      <div class="form-group">
+        <label for="o-titre">Titre du poste <span class="required">*</span></label>
+        <input type="text" id="o-titre" class="form-control" placeholder='Ex : "Vendeur(se) temps partiel", "Développeur React junior"' />
+      </div>
+
+      <div class="form-group">
+        <label>Type de contrat <span class="required">*</span></label>
+        <div class="contract-cards" id="contract-type">
+          <div class="contract-card selected" data-value="job" onclick="selectContract(this)">
+            <i class="fa-solid fa-suitcase"></i>
+            <strong>Job étudiant</strong>
+          </div>
+          <div class="contract-card" data-value="stage" onclick="selectContract(this)">
+            <i class="fa-solid fa-school"></i>
+            <strong>Stage</strong>
+          </div>
+          <div class="contract-card" data-value="alternance" onclick="selectContract(this)">
+            <i class="fa-solid fa-rotate"></i>
+            <strong>Alternance</strong>
+          </div>
+          <div class="contract-card" data-value="freelance" onclick="selectContract(this)">
+            <i class="fa-solid fa-laptop"></i>
+            <strong>Freelance</strong>
+          </div>
+        </div>
+        <input type="hidden" id="o-contrat" value="job" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="o-duree">Durée <span class="required">*</span></label>
+          <select id="o-duree" class="form-control">
+            <option value="">Sélectionner…</option>
+            <option>1 semaine</option>
+            <option>1 mois</option>
+            <option>3 mois</option>
+            <option>6 mois</option>
+            <option>Indéterminé</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="o-debut">Date de début souhaitée</label>
+          <input type="date" id="o-debut" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="o-postes">Nombre de postes <span class="required">*</span></label>
+          <input type="number" id="o-postes" class="form-control" value="1" min="1" max="100" />
+        </div>
+      </div>
+
+      <div class="wizard-nav">
+        <span></span>
+        <button class="btn btn-primary" onclick="goStep(2)">Suivant <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ÉTAPE 2 ===== -->
+  <div class="wizard-panel" id="step-2">
+    <div class="card">
+      <h2 class="step-title"><i class="fa-solid fa-circle-2"></i> Détails du poste</h2>
+
+      <div class="form-group">
+        <label for="o-desc">Description du poste <span class="required">*</span></label>
+        <textarea id="o-desc" class="form-control" rows="5" minlength="100"
+          placeholder="Décrivez les responsabilités, l'environnement de travail, les objectifs du poste…"></textarea>
+        <span class="char-counter" id="o-desc-count">0 / 100 min</span>
+      </div>
+
+      <div class="form-group">
+        <label>Missions principales</label>
+        <div id="missions-list">
+          <div class="mission-row">
+            <input type="text" class="form-control" placeholder="Ex : Accueillir les clients et gérer la caisse" />
+            <button class="btn-icon-del" onclick="this.closest('.mission-row').remove()"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="addMission()">
+          <i class="fa-solid fa-plus"></i> Ajouter une mission
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label>Compétences requises</label>
+        <div class="tags-input-wrap">
+          <div class="tags-container" id="req-skills-tags"></div>
+          <div class="tags-add-row">
+            <input type="text" id="req-skill-input" class="form-control" placeholder="Ex : Excel, Communication…"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();addReqSkill();}" />
+            <button class="btn btn-secondary btn-sm" onclick="addReqSkill()"><i class="fa-solid fa-plus"></i> Ajouter</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="o-remun">Rémunération</label>
+          <div class="remun-wrap">
+            <input type="number" id="o-remun" class="form-control" placeholder="12" min="0" />
+            <select id="o-devise" class="form-control" style="max-width:90px">
+              <option>FCFA</option><option>€</option><option>$</option>
+            </select>
+            <select id="o-freq" class="form-control">
+              <option>/ heure</option>
+              <option>/ mois</option>
+              <option>Forfait</option>
+            </select>
+          </div>
+          <label class="checkbox-label" style="margin-top:8px">
+            <input type="checkbox" id="o-selon-profil" /> <span>Selon profil</span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label for="o-lieu">Localisation du poste <span class="required">*</span></label>
+          <input type="text" id="o-lieu" class="form-control" placeholder="Ouagadougou, Secteur 10" />
+          <label class="checkbox-label" style="margin-top:8px">
+            <input type="checkbox" id="o-teletravail" /> <span>Télétravail possible</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Horaires</label>
+        <div class="checkbox-grid">
+          <label class="checkbox-label"><input type="checkbox" /> Matin</label>
+          <label class="checkbox-label"><input type="checkbox" /> Après-midi</label>
+          <label class="checkbox-label"><input type="checkbox" /> Soir</label>
+          <label class="checkbox-label"><input type="checkbox" /> Week-end</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="o-niveau-req">Niveau d'études requis</label>
+        <select id="o-niveau-req" class="form-control" multiple size="4">
+          <option>BTS / BUT</option>
+          <option>Licence (L1-L3)</option>
+          <option>Master (M1-M2)</option>
+          <option>Doctorat</option>
+        </select>
+        <span style="font-size:0.78rem;color:var(--text-muted)">Ctrl+clic pour sélection multiple</span>
+      </div>
+
+      <div class="wizard-nav">
+        <button class="btn btn-secondary" onclick="goStep(1)"><i class="fa-solid fa-arrow-left"></i> Retour</button>
+        <button class="btn btn-primary" onclick="goStep(3)">Suivant <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ÉTAPE 3 ===== -->
+  <div class="wizard-panel" id="step-3">
+    <div class="card">
+      <h2 class="step-title"><i class="fa-solid fa-circle-3"></i> Récapitulatif et publication</h2>
+
+      <!-- Aperçu carte offre -->
+      <p style="font-weight:600;margin-bottom:12px;color:var(--text-main)">Aperçu de votre offre :</p>
+      <div class="preview-card card card-hover">
+        <div class="preview-header">
+          <div class="preview-logo">TC</div>
+          <div>
+            <h3 id="preview-titre">Titre du poste</h3>
+            <span id="preview-entreprise" style="color:var(--text-muted);font-size:0.9rem">TechCorp Solutions</span>
+          </div>
+          <span class="badge badge-blue" id="preview-contrat">Job étudiant</span>
+        </div>
+        <div class="preview-meta">
+          <span><i class="fa-solid fa-location-dot"></i> <span id="preview-lieu">Ouagadougou</span></span>
+          <span><i class="fa-solid fa-coins"></i> <span id="preview-remun">—</span></span>
+          <span><i class="fa-solid fa-clock"></i> <span id="preview-duree">—</span></span>
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-top:1.5rem">
+        <div class="form-group">
+          <label for="o-deadline">Date limite de candidature</label>
+          <input type="date" id="o-deadline" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Publication</label>
+          <label class="toggle-switch" style="margin-top:10px">
+            <input type="checkbox" id="o-publish-now" checked />
+            <span class="toggle-slider"></span>
+            <span id="publish-label">Publier immédiatement</span>
+          </label>
+          <span id="draft-note" style="display:none;font-size:0.82rem;color:var(--text-muted);margin-top:4px;display:none">L'offre sera enregistrée comme brouillon.</span>
+        </div>
+      </div>
+
+      <div class="wizard-nav">
+        <button class="btn btn-secondary" onclick="goStep(2)"><i class="fa-solid fa-arrow-left"></i> Retour</button>
+        <button class="btn btn-primary btn-lg" onclick="publishOffer()">
+          <i class="fa-solid fa-check"></i> Publier l'offre
+        </button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Modale succès publication -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal" style="text-align:center">
+    <div style="font-size:3rem;margin-bottom:1rem">🎉</div>
+    <h2>Offre publiée avec succès !</h2>
+    <p style="margin:1rem 0">Votre offre est maintenant visible par les étudiants. Vous recevrez une notification dès qu'une candidature arrive.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:1.5rem">
+      <a href="marketplace.html" class="btn btn-secondary">Voir les offres</a>
+      <a href="entreprise-offre.html" class="btn btn-primary">Mes offres</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <span class="footer-brand"><i class="fa-solid fa-briefcase"></i> StudentJobs</span>
+  <div class="footer-links"><a href="#">Mentions légales</a><a href="#">CGU</a><a href="#">Contact</a></div>
+  <span class="footer-copy">© 2024 StudentJobs. Tous droits réservés.</span>
+</footer>
+
+<script src="js/global.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/offre.js"></script>
+</body>
+</html>

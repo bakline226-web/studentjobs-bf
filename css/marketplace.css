@@ -1,0 +1,260 @@
+/* ========================================
+   STUDENTJOBS — CSS MARKETPLACE
+   ======================================== */
+
+/* ---- Hero ---- */
+.hero-section {
+  background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+  color: #fff;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+.hero-section h1 { color: #fff; font-size: 2.2rem; margin-bottom: 0.5rem; }
+.hero-section > p { color: rgba(255,255,255,0.8); margin-bottom: 1.5rem; }
+
+.search-bar-wrap { display: flex; justify-content: center; margin-bottom: 1.2rem; }
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: var(--radius-xl);
+  padding: 6px 6px 6px 18px;
+  gap: 12px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.search-bar i { color: var(--text-muted); font-size: 1rem; flex-shrink: 0; }
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background: transparent;
+}
+.search-bar .btn { border-radius: 12px; flex-shrink: 0; }
+
+.quick-filters { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.qf-btn {
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.35);
+  color: #fff;
+  border-radius: 99px;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.qf-btn:hover, .qf-btn.active {
+  background: #fff;
+  color: var(--primary);
+  border-color: #fff;
+}
+
+/* ---- Layout ---- */
+.marketplace-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ---- Sidebar filtres ---- */
+.filters-sidebar {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  height: fit-content;
+  position: sticky;
+  top: 80px;
+}
+.sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
+.sidebar-header h3 { font-size: 1rem; }
+.link-btn { background: none; border: none; color: var(--primary); font-size: 0.85rem; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 500; }
+.filter-group { margin-bottom: 1.2rem; border-bottom: 1.5px solid var(--border); padding-bottom: 1.2rem; }
+.filter-group:last-of-type { border-bottom: none; }
+.filter-label { display: block; font-weight: 600; font-size: 0.85rem; color: var(--text-main); margin-bottom: 8px; }
+.filter-group .checkbox-label { margin-bottom: 6px; font-size: 0.88rem; color: var(--text-muted); }
+.filter-group .checkbox-label input { accent-color: var(--primary); }
+
+.range-wrap { display: flex; flex-direction: column; gap: 6px; }
+.range-wrap input[type=range] { width: 100%; accent-color: var(--primary); }
+.range-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); }
+
+/* ---- Contenu offres ---- */
+.offers-content { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.sort-wrap { display: flex; align-items: center; gap: 8px; }
+
+/* ---- Grille offres ---- */
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+/* ---- Carte offre ---- */
+.offer-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  transition: box-shadow 0.2s, transform 0.2s;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.offer-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--primary); }
+.offer-card-header { display: flex; align-items: flex-start; gap: 12px; }
+.offer-logo {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+.offer-card-header-info { flex: 1; }
+.offer-card-header-info h3 { font-size: 0.95rem; margin-bottom: 2px; }
+.offer-company { font-size: 0.82rem; color: var(--text-muted); }
+.offer-card .badge { flex-shrink: 0; }
+
+.offer-meta { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; color: var(--text-muted); }
+.offer-meta span { display: flex; align-items: center; gap: 4px; }
+
+.offer-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+  gap: 8px;
+}
+.offer-date { font-size: 0.78rem; color: var(--text-muted); }
+.offer-actions { display: flex; gap: 6px; }
+.heart-btn {
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  width: 34px; height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.heart-btn:hover, .heart-btn.saved { color: var(--error); border-color: var(--error); background: #FEF2F2; }
+
+/* ---- Skeleton ---- */
+.offer-card.loading { cursor: default; pointer-events: none; }
+.skel { border-radius: var(--radius-sm); }
+
+/* ---- État vide ---- */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted);
+}
+.empty-state i { font-size: 3rem; margin-bottom: 1rem; color: var(--border); }
+.empty-state h3 { color: var(--text-main); margin-bottom: 0.5rem; }
+.empty-state p { margin-bottom: 1.5rem; }
+
+/* ---- Pagination ---- */
+.pagination { display: flex; align-items: center; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.page-btn {
+  padding: 8px 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.87rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.page-btn:hover { border-color: var(--primary); color: var(--primary); }
+.page-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---- Panneau latéral offre ---- */
+.offer-panel-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,0.35);
+  z-index: 300;
+}
+.offer-panel-overlay.open { display: block; }
+.offer-panel {
+  position: fixed;
+  top: 0; right: -520px;
+  width: 100%;
+  max-width: 500px;
+  height: 100vh;
+  background: var(--surface);
+  box-shadow: -4px 0 30px rgba(0,0,0,0.12);
+  z-index: 400;
+  overflow-y: auto;
+  transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+  padding: 2rem;
+}
+.offer-panel.open { right: 0; }
+.panel-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+}
+.panel-close:hover { background: var(--background); color: var(--text-main); }
+
+/* ---- Contenu panneau ---- */
+.panel-company { display: flex; align-items: center; gap: 14px; margin: 1.5rem 0; padding: 1rem; background: var(--background); border-radius: var(--radius-md); }
+.panel-company .offer-logo { width: 52px; height: 52px; font-size: 1rem; }
+.panel-meta-list { display: flex; flex-direction: column; gap: 8px; margin: 1.2rem 0; }
+.panel-meta-item { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--text-muted); }
+.panel-meta-item i { width: 16px; text-align: center; color: var(--primary); }
+.panel-desc { font-size: 0.92rem; line-height: 1.7; color: var(--text-main); margin: 1rem 0; }
+.panel-actions { display: flex; gap: 10px; margin-top: 1.5rem; flex-wrap: wrap; }
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .marketplace-layout { grid-template-columns: 1fr; }
+  .filters-sidebar { position: static; }
+  .offers-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .hero-section { padding: 2rem 1rem; }
+  .hero-section h1 { font-size: 1.6rem; }
+  .search-bar { padding: 6px 6px 6px 12px; }
+  .offer-panel { max-width: 100%; }
+}

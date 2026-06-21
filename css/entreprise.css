@@ -1,0 +1,89 @@
+/* ========================================
+   STUDENTJOBS — CSS ENTREPRISE
+   Thème légèrement différencié de l'espace étudiant
+   ======================================== */
+
+.entreprise-theme {
+  --primary: #1D4ED8;
+  --primary-dark: #1E3A8A;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+.page-header h1 { font-size: 1.6rem; }
+.page-header p { color: var(--text-muted); margin-top: 4px; }
+
+/* ---- Upload logo ---- */
+.logo-upload-area {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 1.5rem;
+}
+.logo-preview {
+  width: 80px; height: 80px;
+  border-radius: 12px;
+  background: var(--primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #fff;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid var(--border);
+}
+.logo-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- Carte simulée ---- */
+.map-placeholder {
+  background: #EFF6FF;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--primary);
+  font-weight: 600;
+  margin-top: 1rem;
+}
+.map-placeholder i { font-size: 1.6rem; }
+
+/* ---- Avantages badges ---- */
+.avantages-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.avantage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+.avantage-badge:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #EFF6FF;
+}
+.avantage-badge.selected {
+  border-color: var(--primary);
+  background: #DBEAFE;
+  color: var(--primary);
+  font-weight: 600;
+}
+.avantage-badge i { font-size: 0.9rem; }

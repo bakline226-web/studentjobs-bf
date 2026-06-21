@@ -1,0 +1,157 @@
+/* ========================================
+   STUDENTJOBS — CSS DASHBOARD ÉTUDIANT
+   ======================================== */
+
+.dash-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ---- Hero ---- */
+.hero-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #EFF6FF 0%, #F0FDF4 100%);
+  border: 1.5px solid #DBEAFE;
+}
+.hero-left { display: flex; align-items: flex-start; gap: 1.5rem; flex: 1; min-width: 280px; }
+.hero-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+}
+.hero-left h1 { font-size: 1.5rem; margin-bottom: 4px; }
+.hero-subtitle { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; }
+.completion-inline { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.83rem; color: var(--text-muted); }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.hero-tip {
+  flex-shrink: 0;
+  max-width: 240px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #FFFBEB;
+  border: 1.5px solid #FDE68A;
+  box-shadow: none;
+}
+
+/* ---- Stats ---- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+}
+.stat-icon {
+  width: 48px; height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.stat-num {
+  display: block;
+  font-family: 'Sora', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1;
+}
+.stat-label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+/* ---- Layout 2 colonnes ---- */
+.dash-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+/* ---- Sections ---- */
+.dash-section {}
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.section-header h2 { font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+.section-header h2 i { color: var(--primary); }
+.link-more { font-size: 0.85rem; color: var(--primary); font-weight: 500; }
+
+/* ---- Tableau candidatures ---- */
+.table-wrap { overflow-x: auto; }
+.cand-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.cand-table th { text-align: left; padding: 8px 12px; color: var(--text-muted); font-weight: 600; border-bottom: 1.5px solid var(--border); font-size: 0.8rem; white-space: nowrap; }
+.cand-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--text-main); vertical-align: middle; }
+.cand-table tr:last-child td { border-bottom: none; }
+.cand-table tr:hover td { background: var(--background); }
+
+/* ---- Recommandées ---- */
+.reco-list { display: flex; flex-direction: column; gap: 10px; }
+.reco-card { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1.5px solid var(--border); border-radius: var(--radius-md); transition: border-color 0.2s; }
+.reco-card:hover { border-color: var(--primary); }
+
+/* ---- CV Layout ---- */
+.cv-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+.cv-skills {}
+
+/* ---- Timeline ---- */
+.timeline { display: flex; flex-direction: column; gap: 0; padding-left: 16px; border-left: 2px solid var(--border); }
+.timeline-item { position: relative; padding: 0 0 1.2rem 18px; }
+.timeline-item:last-child { padding-bottom: 0; }
+.tl-dot {
+  position: absolute;
+  left: -8px; top: 4px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.tl-content strong { font-size: 0.9rem; display: block; color: var(--text-main); }
+.tl-meta { font-size: 0.78rem; color: var(--text-muted); display: block; margin: 2px 0 4px; }
+.tl-content p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+
+/* ---- Disponibilités ---- */
+.dispo-grid { display: flex; gap: 10px; flex-wrap: wrap; }
+.dispo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 99px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.dispo-badge.active { border-color: var(--secondary); color: var(--secondary); background: #D1FAE5; font-weight: 600; }
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 768px) {
+  .dash-two-col { grid-template-columns: 1fr; }
+  .cv-layout { grid-template-columns: 1fr; }
+  .hero-card { flex-direction: column; }
+  .hero-tip { max-width: 100%; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .hero-left { flex-direction: column; }
+}

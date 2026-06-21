@@ -1,0 +1,26 @@
+# ============================================================
+#  STUDENTJOBS — .htaccess API (compatible WAMP / mod_fcgid)
+# ============================================================
+
+Options -Indexes
+
+# CRITIQUE : Transmettre le header Authorization à PHP
+# Nécessaire avec WAMP / mod_fcgid qui ne le passe pas par défaut
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Authorization} ^(.*)
+    RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+</IfModule>
+
+# Alternative si mod_rewrite n'est pas disponible
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+# Bloquer l'accès direct à config.php
+<Files "config.php">
+    Require all denied
+</Files>
+
+# Cache désactivé pour l'API
+<IfModule mod_headers.c>
+    Header always set Cache-Control "no-store, no-cache, must-revalidate"
+</IfModule>

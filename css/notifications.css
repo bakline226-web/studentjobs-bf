@@ -1,0 +1,190 @@
+/* ========================================
+   STUDENTJOBS — CSS NOTIFICATIONS
+   ======================================== */
+
+.notif-container {
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* ── En-tête de page ── */
+.notif-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.notif-page-header h1 {
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.notif-page-header h1 i { color: var(--primary); font-size: 1.4rem; }
+.notif-unread-count {
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 99px;
+}
+.notif-header-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── Filtres ── */
+.notif-filters {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 7px 18px;
+  border-radius: 99px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+.filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* ── Liste ── */
+.notif-list-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  transition: background 0.15s;
+  background: #EFF6FF08;
+}
+.notif-item:last-child { border-bottom: none; }
+.notif-item:hover { background: var(--background); }
+.notif-item.lue { background: var(--surface); opacity: 0.85; }
+
+/* Icône */
+.notif-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.05rem;
+}
+
+/* Corps */
+.notif-body { flex: 1; min-width: 0; }
+.notif-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.notif-titre {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+.notif-time {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.notif-msg {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.notif-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.notif-btn-voir {
+  font-size: 0.8rem !important;
+  padding: 5px 12px !important;
+}
+.notif-btn-lue {
+  font-size: 0.8rem !important;
+  padding: 5px 12px !important;
+  background: #EFF6FF !important;
+  color: var(--primary) !important;
+  border: 1.5px solid var(--primary) !important;
+  border-radius: var(--radius-sm) !important;
+  cursor: pointer;
+  font-weight: 600;
+}
+.notif-btn-lue:hover { background: var(--primary) !important; color: #fff !important; }
+.notif-btn-del {
+  font-size: 0.78rem !important;
+  padding: 5px 10px !important;
+  background: none !important;
+  color: var(--text-muted) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  cursor: pointer;
+}
+.notif-btn-del:hover { color: var(--error) !important; border-color: var(--error) !important; }
+
+/* Point non-lu */
+.notif-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--primary);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+/* ── État vide ── */
+.notif-empty {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.notif-empty i { font-size: 3rem; color: var(--border); }
+.notif-empty p { font-size: 0.95rem; margin: 0; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .notif-page-header { flex-direction: column; align-items: flex-start; }
+  .notif-item { padding: 14px 14px; gap: 12px; }
+  .notif-icon-wrap { width: 36px; height: 36px; font-size: 0.9rem; }
+}

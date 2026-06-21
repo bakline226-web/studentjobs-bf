@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentJobs — Tableau de Bord</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="etudiant-dashboard.html" class="navbar-brand"><i class="fa-solid fa-briefcase"></i> StudentJobs</a>
+  <ul class="navbar-links">
+    <li><a href="etudiant-dashboard.html" class="active">Accueil</a></li>
+    <li><a href="marketplace.html">Offres</a></li>
+    <li><a href="etudiant-profil.html">Mon profil</a></li>
+    <li><a href="notifications.html" style="position:relative">Notifications <span class="notif-badge" id="notif-nav-badge" style="display:none">0</span></a></li>
+  </ul>
+  <div class="navbar-right">
+    <div class="dropdown">
+      <div class="avatar" data-dropdown="user-menu-dash" id="dash-nav-avatar">??</div>
+      <div class="dropdown-menu" id="user-menu-dash">
+        <a href="etudiant-profil.html"><i class="fa-solid fa-user"></i> Mon profil</a>
+        <a href="#"><i class="fa-solid fa-gear"></i> Paramètres</a>
+        <a href="#" onclick="SJ.logout()"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="dash-container">
+
+  <!-- ===== HERO PERSONNALISÉ ===== -->
+  <section class="hero-card card">
+    <div class="hero-left">
+      <div class="hero-avatar" id="dash-avatar">??</div>
+      <div>
+        <h1 id="dash-nom">Bonjour ! 👋</h1>
+        <p class="hero-subtitle" id="dash-subtitle">Chargement…</p>
+        <div class="completion-inline">
+          <div class="progress-bar-wrap" style="width:200px">
+            <div class="progress-bar orange" id="dash-completion-bar" style="width:0%"></div>
+          </div>
+          <span id="dash-completion-pct">Profil complété à 0%</span>
+        </div>
+        <div class="hero-actions">
+          <a href="etudiant-profil.html" class="btn btn-secondary btn-sm"><i class="fa-solid fa-pen"></i> Modifier mon profil</a>
+          <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-eye"></i> Voir mon profil public</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-tip card">
+      <i class="fa-solid fa-lightbulb" style="color:var(--accent);font-size:1.4rem"></i>
+      <div>
+        <strong>Conseil du jour</strong>
+        <p style="font-size:0.83rem;margin:0">Complétez votre CV pour apparaître dans 3x plus de résultats de recherche !</p>
+        <a href="etudiant-profil.html" style="font-size:0.82rem;color:var(--primary)">Compléter maintenant →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATISTIQUES ===== -->
+  <section class="stats-grid">
+    <div class="stat-card card">
+      <div class="stat-icon" style="background:#DBEAFE;color:var(--primary)"><i class="fa-solid fa-paper-plane"></i></div>
+      <div>
+        <span class="stat-num" id="stat-candidatures">0</span>
+        <span class="stat-label">Candidatures envoyées</span>
+      </div>
+    </div>
+    <div class="stat-card card">
+      <div class="stat-icon" style="background:#FEF3C7;color:var(--accent)"><i class="fa-solid fa-heart"></i></div>
+      <div>
+        <span class="stat-num" id="stat-sauvegardees">0</span>
+        <span class="stat-label">Offres sauvegardées</span>
+      </div>
+    </div>
+    <div class="stat-card card">
+      <div class="stat-icon" style="background:#D1FAE5;color:var(--secondary)"><i class="fa-solid fa-eye"></i></div>
+      <div>
+        <span class="stat-num" id="stat-vues">0</span>
+        <span class="stat-label">Vues de mon profil</span>
+      </div>
+    </div>
+    <div class="stat-card card">
+      <div class="stat-icon" style="background:#EDE9FE;color:#7C3AED"><i class="fa-solid fa-percent"></i></div>
+      <div>
+        <span class="stat-num" id="stat-taux">—</span>
+        <span class="stat-label">Taux de réponse</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="dash-two-col">
+
+    <!-- ===== MES CANDIDATURES ===== -->
+    <section class="card dash-section">
+      <div class="section-header">
+        <h2><i class="fa-solid fa-list-check"></i> Mes candidatures</h2>
+        <a href="#" class="link-more">Tout voir</a>
+      </div>
+      <div class="table-wrap">
+        <table class="cand-table">
+          <thead>
+            <tr>
+              <th>Entreprise</th>
+              <th>Poste</th>
+              <th>Date</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="cand-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== OFFRES RECOMMANDÉES ===== -->
+    <section class="card dash-section">
+      <div class="section-header">
+        <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Offres recommandées</h2>
+        <a href="marketplace.html" class="link-more">Explorer tout →</a>
+      </div>
+      <div class="reco-list" id="reco-list"></div>
+    </section>
+
+  </div>
+
+  <!-- ===== MON CV / PORTFOLIO ===== -->
+  <section class="card dash-section">
+    <div class="section-header">
+      <h2><i class="fa-solid fa-id-card"></i> Mon CV & Portfolio</h2>
+      <a href="etudiant-profil.html" class="btn btn-secondary btn-sm"><i class="fa-solid fa-pen"></i> Modifier</a>
+    </div>
+    <div class="cv-layout">
+      <div class="cv-skills">
+        <h3 style="font-size:0.95rem;margin-bottom:10px">Compétences</h3>
+        <div id="dash-skills" style="display:flex;flex-wrap:wrap;gap:6px"><span class="badge badge-gray">Aucune compétence renseignée</span></div>
+      </div>
+      <div class="cv-timeline">
+        <h3 style="font-size:0.95rem;margin-bottom:10px">Expériences</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <strong>Stage Développement Web</strong>
+              <span class="tl-meta">StartupXYZ • Juin–Août 2023</span>
+              <p>Développement de fonctionnalités front-end avec React et TypeScript.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <strong>Serveur Événementiel</strong>
+              <span class="tl-meta">Traiteur Dupont • 2022–2023</span>
+              <p>Service lors d'événements d'entreprises, mariages, cocktails.</p>
+            </div>
+          </div>
+        </div>
+        <h3 style="font-size:0.95rem;margin:1rem 0 10px">Formation</h3>
+        <div class="timeline" id="dash-timeline"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DISPONIBILITÉS ===== -->
+  <section class="card dash-section">
+    <div class="section-header">
+      <h2><i class="fa-solid fa-calendar-days"></i> Mes disponibilités</h2>
+      <a href="etudiant-profil.html" class="btn btn-secondary btn-sm"><i class="fa-solid fa-pen"></i> Modifier</a>
+    </div>
+    <div class="dispo-grid" id="dash-dispo-grid">
+      <div class="dispo-badge"><i class="fa-solid fa-sun"></i> Mi-temps</div>
+      <div class="dispo-badge"><i class="fa-solid fa-moon"></i> Soirs</div>
+      <div class="dispo-badge"><i class="fa-solid fa-calendar-week"></i> Week-end</div>
+      <div class="dispo-badge"><i class="fa-solid fa-umbrella-beach"></i> Vacances</div>
+      <div class="dispo-badge"><i class="fa-solid fa-star"></i> Vacances scolaires</div>
+    </div>
+    <p style="font-size:0.85rem;margin-top:12px" id="dash-dispo-date"><i class="fa-solid fa-calendar-check" style="color:var(--secondary)"></i> Date de disponibilité non renseignée</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span class="footer-brand"><i class="fa-solid fa-briefcase"></i> StudentJobs</span>
+  <div class="footer-links"><a href="#">Mentions légales</a><a href="#">CGU</a><a href="#">Contact</a></div>
+  <span class="footer-copy">© 2024 StudentJobs. Tous droits réservés.</span>
+</footer>
+
+<script src="js/global.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
